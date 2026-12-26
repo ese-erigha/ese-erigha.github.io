@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout title={project.name} description={project.pitch}>
+  <article class="page">
+    <div class="section-head">
+      <p class="eyebrow">Work</p>
+      <h1>{project.name}</h1>
+      <p>{project.pitch}</p>
+    </div>
+    <p class="actions">
+      {
+        project.liveUrl && (
+          <a class="button" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+            Open live demo
+          </a>
+        )
+      }
+      <a class="button" href={project.githubUrl} target="_blank" rel="noopener noreferrer">Open GitHub</a>
+    </p>
+    {
+      project.screenshots.length > 0 && (
+        <div class="screenshots">
+          {project.screenshots.map((shot) => (
+            <figure>
+              <img
+                class="screenshot"
+                src={shot.src}
+                alt={shot.alt}
+                width={shot.width}
+                height={shot.height}
+              />
+              <figcaption class="caption">{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="prose">
+      <h2>The problem</h2>
+      <p>{project.problem}</p>
+
+      {
+        project.decision && (
+          <>
+            <h2>The decision</h2>
+            <p>{project.decision}</p>
+          </>
+        )
+      }
+
+      <h2>What I built</h2>
+      <p>{project.built}</p>
+
+      {
+        project.howItWorks && (
+          <>
+            <h2>How it works</h2>
+            <p>{project.howItWorks}</p>
+          </>
+        )
+      }
+
+      {
+        project.result && (
+          <>
+            <h2>The result</h2>
+            <p>{project.result}</p>
+          </>
+        )
+      }
+
+      <h2>Try it</h2>
+      <ol>
+        {project.demoSteps.map((step) => <li>{step}</li>)}
+      </ol>
+
+      <h2>Stack</h2>
+      <ul class="stack">
+        {project.stack.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    {
+      project.proofScreenshots.length > 0 && (
+        <div class="screenshots screenshots--proof">
+          {project.proofScreenshots.map((shot) => (
+            <figure>
+              <img
+                class="screenshot"
+                src={shot.src}
+                alt={shot.alt}
+                width={shot.width}
+                height={shot.height}
+              />
+              <figcaption class="caption">{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )
+    }
+
+    <a class="textlink back" href="/#work">Back to work</a>
+  </article>
+</BaseLayout>

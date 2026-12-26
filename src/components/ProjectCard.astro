@@ -1,0 +1,29 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<li>
+  <span class="work-name">
+    <img class="work-logo" src={project.icon} alt="" width="44" height="44" />
+    <a class="work-link" href={`/work/${project.slug}`}>{project.name}</a>
+  </span>
+  <div class="work-text">
+    <p class="work-what">{project.pitch}</p>
+    <p class="work-why">{project.summary}</p>
+  </div>
+  <div class="work-meta">
+    {project.liveUrl && (
+      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+        {project.liveLabel}
+      </a>
+    )}
+    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href={`/work/${project.slug}`}>Read the case</a>
+  </div>
+</li>
