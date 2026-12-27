@@ -68,7 +68,9 @@ This site has fewer projects. A hiring manager needs the story of each project. 
 - GitHub profile: https://github.com/ese-erigha
 - Public GitHub bio: Philomath. All progress takes place outside the comfort zone.
 
-The first version does not invent a job title, a city, an email address, or a LinkedIn URL. Leave a contact field empty until the owner supplies it.
+The first version does not invent a job title, a city, or an email address. Leave a contact field empty until the owner supplies it.
+
+- LinkedIn: https://www.linkedin.com/in/ese-erigha/
 
 The first version does not invent a portrait. If no photo file exists, omit the photo block. Do not use a placeholder face.
 
@@ -107,7 +109,7 @@ Do not list any other repository. Do not list private repositories.
 - Name: Repotron
 - Pitch: Ask a public GitHub repository a hard question. The answer cites the file path and the line numbers.
 - GitHub: https://github.com/ese-erigha/repotron
-- Live demo: none recorded
+- Live demo: https://repotron-staging-web.ese-erigha.workers.dev
 - Inner path: `/work/repotron`
 
 ### 5.4 MuseTab
@@ -123,7 +125,7 @@ Do not list any other repository. Do not list private repositories.
 - Name: Movie Finder
 - Pitch: Browse movies, search by title, and open a movie for its details.
 - GitHub: https://github.com/ese-erigha/movie-finder
-- Live demo: https://movie-maniax.netlify.app/movies
+- Live demo: https://movie-finder.ese-erigha.workers.dev/movies
 - Inner path: `/work/movie-finder`
 
 If a live demo URL is missing, hide the live-demo button. Keep the GitHub button.
@@ -145,10 +147,15 @@ Build these routes.
 The home navigation is:
 
 - Work, which jumps to `#work` on the home page
-- About, which opens `/about`
+- Research, which jumps to `#research` on the home page
+- About, which jumps to `#about` on the home page
 - Writing, which opens `/writing` only when notes exist
 
-On an inner page, Work returns to `/#work`.
+On an inner page, Work returns to `/#work`. Research returns to `/#research`. About returns to `/#about`.
+
+Do not create a separate About page. `/about` redirects to `/#about`.
+
+Do not create a `/research` page. The home page holds the five papers. The Google Scholar profile holds the rest.
 
 Do not create `/work` as a separate index page. The home page already holds the work cards.
 
@@ -156,13 +163,13 @@ Do not create `/work` as a separate index page. The home page already holds the 
 
 ```text
 +------------------------------------------------------------------+
-|  Ese Erigha                         Work   About   Writing       |
+|  Ese Erigha                   Work   Research   About   Writing       |
 +------------------------------------------------------------------+
 |                                                                  |
 |  SOFTWARE ENGINEER                                               |
 |                                                                  |
-|  I build products that answer                                    |
-|  from real sources, with proof.                                  |
+|  I build software, and I publish                                 |
+|  research on AI and security.                                    |
 |                                                                  |
 |  A short paragraph about the kind of work I do.                  |
 |                                                                  |
@@ -170,7 +177,8 @@ Do not create `/work` as a separate index page. The home page already holds the 
 |                                                                  |
 +------------------------------------------------------------------+
 |  Work                                                            |
-|  Each project started as a problem I wanted solved.              |
+|  Some of my work. Each project started as a problem I wanted     |
+|  solved.                                                         |
 |                                                                  |
 |  +------------------------------------------------------------+  |
 |  | [icon]  Refund Guard                                       |  |
@@ -192,7 +200,7 @@ Do not create `/work` as a separate index page. The home page already holds the 
 |  | [icon]  Repotron                                           |  |
 |  | Ask a public GitHub repo a hard question. The answer       |  |
 |  | cites the file path and the line numbers.                  |  |
-|  | GitHub   Read the case                                     |  |
+|  | Live demo   GitHub   Read the case                         |  |
 |  +------------------------------------------------------------+  |
 |                                                                  |
 |  +------------------------------------------------------------+  |
@@ -209,15 +217,18 @@ Do not create `/work` as a separate index page. The home page already holds the 
 |  +------------------------------------------------------------+  |
 |                                                                  |
 +------------------------------------------------------------------+
+|  Research                                         All papers     |
+|  Some of my research articles on AI, security, and software      |
+|  systems.                                                        |
+|                                                                  |
 |  About                                                           |
-|  Three short paragraphs. Who I am. What I build.                 |
-|  What a hiring manager should open first.                        |
-|  Link: Read the full about page                                  |
+|  Four short paragraphs. Who I am. What I build.                  |
+|  Dummy portrait photo on the right.                              |
 +------------------------------------------------------------------+
 |  Writing                                                         |
 |  Show this block only when at least one note exists.             |
 +------------------------------------------------------------------+
-|  GitHub                                                          |
+|  GitHub   LinkedIn   Google Scholar           © 2026 Ese Erigha |
 +------------------------------------------------------------------+
 ```
 
@@ -229,7 +240,7 @@ Use this layout for every project. Change only the project facts.
 
 ```text
 +------------------------------------------------------------------+
-|  Ese Erigha                         Work   About   Writing       |
+|  Ese Erigha                   Work   Research   About   Writing       |
 +------------------------------------------------------------------+
 |  WORK                                                            |
 |                                                                  |
@@ -286,7 +297,7 @@ For the other projects, write the problem, the build, the demo steps, and the st
 
 ```text
 +------------------------------------------------------------------+
-|  Ese Erigha                         Work   About   Writing       |
+|  Ese Erigha                   Work   Research   About   Writing       |
 +------------------------------------------------------------------+
 |  ABOUT                                                           |
 |                                                                  |
@@ -305,14 +316,17 @@ For the other projects, write the problem, the build, the demo steps, and the st
 |                                                                  |
 |  Contact                                                         |
 |  GitHub                                                          |
+|  LinkedIn                                                        |
+|  Google Scholar                                                  |
 +------------------------------------------------------------------+
 ```
 
-Until the owner supplies the about text, use three short factual paragraphs:
+Use these four About paragraphs:
 
-1. I build software and publish the public work on GitHub.
-2. The current projects are retrieval systems, agent workflows, and small products with a live demo when one exists.
-3. Start with Company File. The live demo answers a question about a public company and cites the filing.
+1. I write code because I love to build, and AI is the work that still surprises me.
+2. Some of the work I am proudest of started with a problem a person actually has. Repotron was how I learned retrieval-augmented generation: I wanted a developer to ask a hard question about a repository and get an answer they can check. Company File is for anyone who asks a public company a question and wants the answer tied to what the company filed. Refund Guard came from e-commerce work, where settling a dispute took too much human effort. An agent can gather the facts. A person still decides when money is involved.
+3. I also write about AI, security, and compliance. I write when a question will not leave me alone. The articles are the long form of that habit, and they keep me honest about the work I put in public.
+4. Lately most of my thinking is about how a person and an AI share a real task. The help has to be useful in the work itself, and the person still has to be able to trust it.
 
 Do not invent employers, dates, or school names.
 
@@ -326,7 +340,7 @@ Writing list:
 
 ```text
 +------------------------------------------------------------------+
-|  Ese Erigha                         Work   About   Writing       |
+|  Ese Erigha                   Work   Research   About   Writing       |
 +------------------------------------------------------------------+
 |  WRITING                                                         |
 |                                                                  |
@@ -345,7 +359,7 @@ Writing article:
 
 ```text
 +------------------------------------------------------------------+
-|  Ese Erigha                         Work   About   Writing       |
+|  Ese Erigha                   Work   Research   About   Writing       |
 +------------------------------------------------------------------+
 |  WRITING                                                         |
 |                                                                  |
@@ -394,7 +408,8 @@ Each project record holds:
 - `githubUrl`
 - `liveUrl` or empty
 - `icon`
-- `screenshot` or empty
+- `screenshots`
+- `proofScreenshots` or an empty list
 - `problem`
 - `built`
 - `demoSteps`
@@ -449,8 +464,8 @@ Do not deploy Company File or any other project from this repository.
 - https://ese-erigha.github.io loads the home page.
 - The home page shows the five large project cards in the order in this file.
 - Each card opens the matching inner project page.
-- Company File, MuseTab, and Movie Finder show a live-demo link.
-- The other projects hide the live-demo link.
+- Company File, Repotron, MuseTab, and Movie Finder show a live-demo link.
+- Refund Guard hides the live-demo link.
 - `/about` loads.
 - Writing stays hidden while no note exists.
 - The layout holds on a phone and on a desktop.
