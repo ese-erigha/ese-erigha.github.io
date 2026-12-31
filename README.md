@@ -15,4 +15,4 @@ npm run dev
 npm run build
 ```
 
-Refund Guard still uses a dummy screenshot. The other project pages use screenshots from each repository or from the MuseTab Chrome Web Store listing.
+Project screenshots live in `public/images/screenshots`. Refund Guard's screenshots come from its repository README and cover the sandbox shop, claim flow, refund, review gate, and saved evaluation.

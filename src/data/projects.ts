@@ -14,6 +14,7 @@ export type Project = {
   githubUrl: string;
   liveUrl: string;
   liveLabel: string;
+  extraLinks?: { label: string; url: string }[];
   icon: string;
   screenshots: ProjectShot[];
   proofScreenshots: ProjectShot[];
@@ -31,31 +32,69 @@ export const projects: Project[] = [
     slug: 'refund-guard',
     name: 'Refund Guard',
     pitch:
-      'Handle an order or refund dispute with a bounded agent, checkpoints, and a human approval gate.',
+      'A refund agent reads the shop records. Policy code decides whether to refund, wait for a person, or deny.',
     summary:
-      'A complaint needs a path that cannot pay twice or invent a refund. The model proposes a resolution. Code applies the policy. A person approves a case that is over the limit or unclear.',
+      'The claim and refund amount stay outside the model. A small supported claim can refund at once; a large or unclear claim waits for a person.',
     githubUrl: 'https://github.com/ese-erigha/refund-guard',
-    liveUrl: '',
-    liveLabel: '',
+    liveUrl: 'https://refund-guard-staging-web.ese-erigha.workers.dev',
+    liveLabel: 'Live demo',
+    extraLinks: [
+      { label: 'Scores', url: 'https://refund-guard-staging-web.ese-erigha.workers.dev/evals' },
+      { label: 'Compare', url: 'https://refund-guard-staging-web.ese-erigha.workers.dev/compare' },
+    ],
     icon: '/images/icons/refund-guard.jpg',
     screenshots: [
       {
-        src: '/images/screenshots/refund-guard.jpg',
-        alt: 'Dummy screenshot of Refund Guard',
-        caption: 'Dummy screenshot',
-        width: 1280,
-        height: 720,
+        src: '/images/screenshots/refund-guard-orders.png',
+        alt: 'Refund Guard sandbox shop showing seven orders and their delivery statuses',
+        caption: 'Each visit gets a private sandbox shop with seven orders.',
+        width: 1440,
+        height: 960,
+      },
+      {
+        src: '/images/screenshots/refund-guard-order.png',
+        alt: 'Refund Guard claim form with the mug selected and Lost chosen as the reason',
+        caption: 'Choose the item and claim reason. The optional comment does not set the refund amount.',
+        width: 1440,
+        height: 960,
+      },
+      {
+        src: '/images/screenshots/refund-guard-refund.png',
+        alt: 'Refund Guard case showing the lookups and a $42 refund for the lost mug',
+        caption: 'A supported low risk claim refunds the amount stored on the order.',
+        width: 1440,
+        height: 1080,
       },
     ],
-    proofScreenshots: [],
+    proofScreenshots: [
+      {
+        src: '/images/screenshots/refund-guard-review.png',
+        alt: 'Refund Guard case for a $450 lamp waiting for human review',
+        caption: 'A $450 lamp is above the $100 automatic refund limit, so a person must decide.',
+        width: 1440,
+        height: 1165,
+      },
+      {
+        src: '/images/screenshots/refund-guard-scores.png',
+        alt: 'Refund Guard scores page showing the saved 32 dispute evaluation run',
+        caption: 'The saved evaluation shows policy compliance, duplicate side effects, schema validity, and other measures.',
+        width: 1440,
+        height: 960,
+      },
+    ],
     problem:
-      'An order or refund dispute mixes free text, delivery records, and a written policy. A model that can issue the refund can also invent an amount or pay the same claim twice.',
+      'Refund claims combine customer text, order items, shipment records, risk, and policy. An agent that controls the refund could misread the claim, choose an unsupported amount, or pay twice.',
     built:
-      'Refund Guard runs one dispute as a saved workflow. The model can look up the order, the shipment, and the customer risk. Code reads the policy, sets the amount from the order price, and writes each step before the next one starts. A case over the limit, or a case the records do not support, waits for a person.',
+      'Refund Guard runs each dispute as a saved workflow. The model plans lookups and writes a review note; policy code reads the order, shipment, customer risk, and policy to decide the outcome. The refund amount comes from trusted order data. Unclear or over-limit claims wait for a person, and idempotent steps prevent a dispute from issuing two refunds. Visitors use the website, and agents can use the same sandbox through MCP.',
+    howItWorks:
+      'Each visitor gets a private shop sandbox. The claim is stored before records are read. The workflow checks the order, each claimed shipment, and customer risk, then applies the policy: refund now, wait for review, or deny. A waiting case can be approved or rejected in the same page. Sandboxes expire after 24 hours.',
+    result:
+      'The saved evaluation sends 32 disputes to the API. Policy compliance is 31 of 32, duplicate side effects are zero, and schema validity is 32 of 32. The live Scores page shows the saved run.',
     demoSteps: [
-      'Open the GitHub repository.',
-      'Read the walkthrough for one complaint, from the order list to the case ending.',
-      'Note the three endings: refund now, ask a person, or deny.',
+      'Open the live demo and wait for the orders list.',
+      'Open the Blue ceramic mug, select it, choose Lost, and send the claim. It refunds $42.00.',
+      'Try the Brass lamp. Its $450.00 price is above the $100.00 limit, so the case waits for review.',
+      'Open Scores to see the saved 32 dispute evaluation, or Compare to see the policy decision beside an unsafe model decision.',
     ],
     stack: [
       'React',
@@ -64,6 +103,7 @@ export const projects: Project[] = [
       'Durable Objects',
       'D1',
       'Queues',
+      'MCP',
     ],
   },
   {

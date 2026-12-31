@@ -28,6 +28,11 @@ const { project } = Astro.props;
         )
       }
       <a class="button" href={project.githubUrl} target="_blank" rel="noopener noreferrer">Open GitHub</a>
+      {
+        project.extraLinks?.map((link) => (
+          <a class="button" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
+        ))
+      }
     </p>
     {
       project.screenshots.length > 0 && (
