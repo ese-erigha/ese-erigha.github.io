@@ -438,6 +438,85 @@ h1 {
   line-height: 1.22;
 }
 
+.evaluation {
+  margin-top: clamp(38px, 5vw, 56px);
+}
+
+.evaluation h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  line-height: 1.22;
+}
+
+.evaluation-intro {
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+
+.evaluation-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.evaluation-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+
+.evaluation-card:first-child {
+  grid-column: 1 / -1;
+}
+
+.evaluation-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.evaluation-note {
+  margin-top: 3px;
+  color: var(--ink-3);
+  font-size: 0.9rem;
+}
+
+.evaluation-list {
+  margin: 14px 0 0;
+}
+
+.evaluation-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 0.94rem;
+}
+
+.evaluation-row dt {
+  color: var(--ink-2);
+}
+
+.evaluation-row dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .evaluation-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluation-card:first-child {
+    grid-column: auto;
+  }
+}
+
 .prose p,
 .prose ol,
 .prose ul {

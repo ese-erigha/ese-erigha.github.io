@@ -79,7 +79,32 @@ const { project } = Astro.props;
       }
 
       {
-        project.result && (
+        project.evaluation && (
+          <section class="evaluation" aria-labelledby="evaluation-title">
+            <h2 id="evaluation-title">Evaluation scores</h2>
+            <p class="evaluation-intro">{project.evaluation.intro}</p>
+            <div class="evaluation-groups">
+              {project.evaluation.groups.map((group) => (
+                <section class="evaluation-card" aria-label={group.title}>
+                  <h3>{group.title}</h3>
+                  <p class="evaluation-note">{group.note}</p>
+                  <dl class="evaluation-list">
+                    {group.rows.map((row) => (
+                      <div class="evaluation-row">
+                        <dt>{row.metric}</dt>
+                        <dd>{row.result}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        project.result && !project.evaluation && (
           <>
             <h2>The result</h2>
             <p>{project.result}</p>

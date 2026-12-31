@@ -6,6 +6,12 @@ export type ProjectShot = {
   height: number;
 };
 
+export type EvaluationGroup = {
+  title: string;
+  note: string;
+  rows: { metric: string; result: string }[];
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -23,6 +29,7 @@ export type Project = {
   decision?: string;
   howItWorks?: string;
   result?: string;
+  evaluation?: { intro: string; groups: EvaluationGroup[] };
   demoSteps: string[];
   stack: string[];
 };
@@ -74,13 +81,6 @@ export const projects: Project[] = [
         width: 1440,
         height: 1165,
       },
-      {
-        src: '/images/screenshots/refund-guard-scores.png',
-        alt: 'Refund Guard scores page showing the saved 32 dispute evaluation run',
-        caption: 'The saved evaluation shows policy compliance, duplicate side effects, schema validity, and other measures.',
-        width: 1440,
-        height: 960,
-      },
     ],
     problem:
       'Refund claims combine customer text, order items, shipment records, risk, and policy. An agent that controls the refund could misread the claim, choose an unsupported amount, or pay twice.',
@@ -88,8 +88,48 @@ export const projects: Project[] = [
       'Refund Guard runs each dispute as a saved workflow. The model plans lookups and writes a review note; policy code reads the order, shipment, customer risk, and policy to decide the outcome. The refund amount comes from trusted order data. Unclear or over-limit claims wait for a person, and idempotent steps prevent a dispute from issuing two refunds. Visitors use the website, and agents can use the same sandbox through MCP.',
     howItWorks:
       'Each visitor gets a private shop sandbox. The claim is stored before records are read. The workflow checks the order, each claimed shipment, and customer risk, then applies the policy: refund now, wait for review, or deny. A waiting case can be approved or rejected in the same page. Sandboxes expire after 24 hours.',
-    result:
-      'The saved evaluation sends 32 disputes to the API. Policy compliance is 31 of 32, duplicate side effects are zero, and schema validity is 32 of 32. The live Scores page shows the saved run.',
+    evaluation: {
+      intro: 'Saved median baseline from five live staging A/A runs across 32 disputes.',
+      groups: [
+        {
+          title: 'Overall · 32 disputes',
+          note: 'Combined saved baseline',
+          rows: [
+            { metric: 'Policy compliance', result: '96.9% · 31/32' },
+            { metric: 'Duplicate refunds', result: '0' },
+            { metric: 'Schema validity', result: '100% · 32/32' },
+            { metric: 'Item match', result: '59.4% · 19/32' },
+            { metric: 'Handoff', result: '62.5% · 20/32' },
+            { metric: 'Brief grounding', result: '18.2%' },
+            { metric: 'Policy extraction', result: '100%' },
+          ],
+        },
+        {
+          title: 'Regression · 10 disputes',
+          note: 'Pull request gate',
+          rows: [
+            { metric: 'Policy compliance', result: '100% · 10/10' },
+            { metric: 'Duplicate refunds', result: '0' },
+            { metric: 'Schema validity', result: '100% · 10/10' },
+            { metric: 'Item match', result: '90% · 9/10' },
+            { metric: 'Handoff', result: '100% · 10/10' },
+            { metric: 'Policy extraction', result: '100%' },
+          ],
+        },
+        {
+          title: 'Capability · 22 disputes',
+          note: 'Tracks remaining gaps; does not block pull requests',
+          rows: [
+            { metric: 'Policy compliance', result: '95.5% · 21/22' },
+            { metric: 'Duplicate refunds', result: '0' },
+            { metric: 'Schema validity', result: '100% · 22/22' },
+            { metric: 'Item match', result: '45.5% · 10/22' },
+            { metric: 'Handoff', result: '45.5% · 10/22' },
+            { metric: 'Policy extraction', result: '100%' },
+          ],
+        },
+      ],
+    },
     demoSteps: [
       'Open the live demo and wait for the orders list.',
       'Open the Blue ceramic mug, select it, choose Lost, and send the claim. It refunds $42.00.',
